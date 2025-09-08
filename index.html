@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:image" content="https://happybirthdayladdu-ab.web.app/ab.jpeg" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://happybirthdayladdu-ab.web.app/" />
+    <meta property="og:title" content="Happy Birthday Hero!" />
+    <title>Happy Birthday Hero!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="balloons">
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+    </div>
+
+    <div class="container">
+      <div class="birthday-photo-container">
+        <div class="photo-frame"></div>
+        <img
+          src="ab.jpeg"
+          alt="Joyful birthday celebration photo showing a smiling person with colorful party decorations, balloons, and birthday cake in a festive indoor setting with warm lighting"
+          class="birthday-photo"
+        />
+      </div>
+      <header class="header">
+        <h1 class="main-title">Happy Birthday Hero!</h1>
+        <p class="subtitle">
+          Wishing you an amazing day filled with joy and celebration!
+        </p>
+      </header>
+
+      <div class="cake-container">
+        <div class="cake" onclick="blowCandles()">🎂</div>
+        <p style="color: white; font-size: 1.2rem; margin-top: 10px">
+          Click the cake to blow out the candles!
+        </p>
+      </div>
+
+      <div class="interactive-section">
+        <button class="birthday-button" onclick="generateWish()">
+          Generate Birthday Wish
+        </button>
+        <button class="birthday-button" onclick="createConfetti()">
+          Celebration Mode
+        </button>
+        <button class="birthday-button" onclick="playBirthdayAnimation()">
+          Party Time
+        </button>
+
+        <div class="wish-display" id="wishDisplay">
+          Click "Generate Birthday Wish" for a special message!
+        </div>
+      </div>
+    </div>
+    <hr />
+    <a href="https://imabhishekraj.web.app/">
+      <div class="footer">
+        <p>Best wishes from <span class="creator">ab Mama</span></p>
+      </div>
+    </a>
+    <a href="https://imabhishekraj.web.app/">
+      <img src="ab.jpg" alt="" class="logo" />
+    </a>
+    <script>
+      // Birthday wishes array
+      const birthdayWishes = [
+        "May your birthday be filled with sunshine, rainbows, love, and laughter!",
+        "Wishing you a day that's as special and wonderful as you are!",
+        "Hope your birthday is absolutely amazing, just like you!",
+        "May all your birthday wishes come true and your day be magical!",
+        "Sending you lots of love and warm birthday wishes on your special day!",
+        "May this new year of life bring you joy, adventure, and endless possibilities!",
+        "Hope your birthday is the start of a year filled with good luck and happiness!",
+        "Wishing you a birthday that's sweet, fun, and absolutely unforgettable!",
+        "May your special day be surrounded by love, laughter, and all your favorite things!",
+        "Here's to another year of amazing adventures and beautiful memories!",
+      ];
+
+      // Generate random birthday wish
+      function generateWish() {
+        const wishDisplay = document.getElementById("wishDisplay");
+        const randomWish =
+          birthdayWishes[Math.floor(Math.random() * birthdayWishes.length)];
+        wishDisplay.style.animation = "none";
+        wishDisplay.offsetHeight; // Trigger reflow
+        wishDisplay.style.animation = "slideUp 0.5s ease-out";
+        wishDisplay.textContent = randomWish;
+      }
+
+      // Create confetti effect
+      function createConfetti() {
+        const colors = [
+          "#ff6b6b",
+          "#4ecdc4",
+          "#45b7d1",
+          "#f9ca24",
+          "#e17055",
+          "#a29bfe",
+        ];
+
+        for (let i = 0; i < 50; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.background =
+              colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 2 + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+              confetti.remove();
+            }, 3000);
+          }, i * 50);
+        }
+      }
+
+      // Party animation
+      function playBirthdayAnimation() {
+        const container = document.querySelector(".container");
+        container.style.animation = "none";
+        container.offsetHeight; // Trigger reflow
+        container.style.animation = "bounce 1s ease-in-out";
+
+        createConfetti();
+        createSparkles();
+      }
+
+      // Create sparkle effects
+      function createSparkles() {
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.left = Math.random() * 100 + "%";
+            sparkle.style.top = Math.random() * 100 + "%";
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+              sparkle.remove();
+            }, 2000);
+          }, i * 100);
+        }
+      }
+
+      // Blow candles animation
+      function blowCandles() {
+        const cake = document.querySelector(".cake");
+        cake.style.transform = "scale(1.2)";
+        cake.textContent = "🎉";
+
+        setTimeout(() => {
+          cake.style.transform = "scale(1)";
+          cake.textContent = "🎂";
+        }, 1000);
+
+        createConfetti();
+      }
+
+      // Countdown timer
+      function updateCountdown() {
+        const now = new Date();
+        const startOfDay = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate()
+        );
+        const elapsed = now - startOfDay;
+
+        const hours = Math.floor(elapsed / (1000 * 60 * 60));
+        const minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((elapsed % (1000 * 60)) / 1000);
+
+        const countdownTimer = document.getElementById("countdownTimer");
+        countdownTimer.textContent = `${hours
+          .toString()
+          .padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds
+          .toString()
+          .padStart(2, "0")}`;
+      }
+
+      // Update countdown every second
+      setInterval(updateCountdown, 1000);
+      updateCountdown(); // Initial call
+
+      // Add random sparkles periodically
+      setInterval(createSparkles, 10000);
+
+      // Add click effect to balloons
+      document.addEventListener("click", function (e) {
+        if (Math.random() < 0.3) {
+          // 30% chance
+          createSparkles();
+        }
+      });
+
+      // Initialize age display with current year
+      function updateAgeDisplay() {
+        const ageDisplay = document.getElementById("ageDisplay");
+        const currentYear = new Date().getFullYear();
+        ageDisplay.textContent = `Year ${currentYear}!`;
+      }
+
+      updateAgeDisplay();
+
+      // Add floating animation to birthday photo
+      const photo = document.querySelector(".birthday-photo");
+      setInterval(() => {
+        photo.style.transform = `translateY(${
+          Math.sin(Date.now() * 0.001) * 10
+        }px)`;
+      }, 16);
+    </script>
+  </body>
+</html>
