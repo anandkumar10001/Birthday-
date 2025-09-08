@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday! | Created by AB</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;700&display=swap");
+
+      :root {
+        --primary: #ff6b6b;
+        --secondary: #4ecdc4;
+        --accent: #ffbe76;
+        --dark: #2d3436;
+        --light: #f7f1e3;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        color: var(--dark);
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        position: relative;
+        z-index: 10;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      h1 {
+        font-family: "Pacifico", cursive;
+        font-size: 3.5rem;
+        color: var(--primary);
+        text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1rem;
+        animation: pulse 2s infinite;
+      }
+
+      .birthday-person {
+        position: relative;
+        margin: 2rem auto;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 8px solid var(--accent);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .birthday-person:hover {
+        transform: scale(1.05);
+      }
+
+      .birthday-person img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .balloons-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .balloon {
+        position: absolute;
+        width: 60px;
+        height: 80px;
+        border-radius: 50%;
+        bottom: -100px;
+        animation: balloon-rise 15s linear infinite;
+      }
+
+      .balloon::before {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 20px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .quote-section {
+        background-color: white;
+        border-radius: 15px;
+        padding: 2rem;
+        margin: 2rem 0;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        position: relative;
+      }
+
+      .quote {
+        font-size: 1.5rem;
+        font-style: italic;
+        color: var(--dark);
+        margin-bottom: 1rem;
+        position: relative;
+      }
+
+      .quote::before,
+      .quote::after {
+        content: '"';
+        font-size: 2rem;
+        color: var(--primary);
+        opacity: 0.6;
+      }
+
+      .wishes-section {
+        margin: 3rem 0;
+        text-align: center;
+      }
+
+      .wishes {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .cake {
+        width: 150px;
+        height: 100px;
+        margin: 2rem auto;
+        position: relative;
+      }
+
+      .cake-layer {
+        position: absolute;
+        width: 150px;
+        height: 50px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 10px 10px 0 0;
+        bottom: 0;
+      }
+
+      .cake-frosting {
+        position: absolute;
+        width: 150px;
+        height: 20px;
+        background: #fff;
+        border-radius: 10px;
+        bottom: 50px;
+      }
+
+      .candle {
+        position: absolute;
+        width: 10px;
+        height: 30px;
+        background: linear-gradient(to bottom, #ff9a9e 0%, #fad0c4 100%);
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 70px;
+        z-index: 10;
+      }
+
+      .flame {
+        position: absolute;
+        width: 15px;
+        height: 25px;
+        background: linear-gradient(to bottom, #ffff00 0%, #ff9900 100%);
+        border-radius: 50% 50% 20% 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 100px;
+        animation: flicker 1s infinite alternate;
+        filter: blur(1px);
+      }
+
+      .confetti-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .confetti {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background-color: var(--primary);
+        opacity: 0;
+      }
+
+      button {
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1.2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        font-weight: bold;
+        margin: 1rem 0;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 1rem;
+        color: var(--dark);
+        font-size: 0.9rem;
+      }
+
+      .creator {
+        font-weight: bold;
+        color: var(--primary);
+      }
+
+      @keyframes balloon-rise {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes flicker {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateX(-50%) scale(0.9);
+          opacity: 0.8;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .birthday-person {
+          width: 200px;
+          height: 200px;
+        }
+
+        .quote {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="balloons-container" id="balloons"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <div class="container">
+      <header>
+        <h1>Happy Birthday Hero!</h1>
+        <div class="birthday-person">
+          <img
+            src="https://placehold.co/500x500"
+            alt="Smiling birthday person wearing a party hat in a festive setting with balloons in the background"
+          />
+        </div>
+      </header>
+
+      <div class="quote-section">
+        <p class="quote">
+          May your birthday be as wonderful and special as you are!
+        </p>
+      </div>
+
+      <div class="wishes-section">
+        <p class="wishes">
+          On your special day, I wish you happiness that never ends, joy that
+          continues to grow, and dreams that all come true.
+        </p>
+        <p class="wishes">
+          May this year bring you new adventures, wonderful memories, and all
+          the success you deserve. You're amazing!
+        </p>
+
+        <div class="cake">
+          <div class="cake-layer"></div>
+          <div class="cake-frosting"></div>
+          <div class="candle"></div>
+          <div class="flame"></div>
+        </div>
+
+        <button id="celebrateBtn">Click for Celebration!</button>
+      </div>
+
+      <footer>
+        <p>Created with love by <span class="creator">AB</span></p>
+      </footer>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Create balloons
+        const balloonsContainer = document.getElementById("balloons");
+        const colors = [
+          "#ff6b6b",
+          "#4ecdc4",
+          "#ffbe76",
+          "#a55eea",
+          "#45aaf2",
+          "#26de81",
+        ];
+
+        for (let i = 0; i < 20; i++) {
+          const balloon = document.createElement("div");
+          balloon.classList.add("balloon");
+          balloon.style.left = Math.random() * 100 + "vw";
+          balloon.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          balloon.style.animationDuration = 10 + Math.random() * 20 + "s";
+          balloon.style.animationDelay = Math.random() * 10 + "s";
+          balloonsContainer.appendChild(balloon);
+        }
+
+        // Celebration button
+        const celebrateBtn = document.getElementById("celebrateBtn");
+        const confettiContainer = document.getElementById("confetti");
+
+        celebrateBtn.addEventListener("click", function () {
+          // Create confetti
+          for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.backgroundColor =
+              colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.opacity = "1";
+            confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            confetti.style.animation = `confetti-fall ${
+              3 + Math.random() * 3
+            }s linear forwards`;
+
+            // Create keyframes dynamically
+            const keyframes = `
+                        @keyframes confetti-fall {
+                            0% {
+                                transform: translateY(-100vh) rotate(0deg);
+                            }
+                            100% {
+                                transform: translateY(100vh) rotate(360deg);
+                            }
+                        }
+                    `;
+
+            const style = document.createElement("style");
+            style.innerHTML = keyframes;
+            document.head.appendChild(style);
+
+            confettiContainer.appendChild(confetti);
+
+            // Remove confetti after animation
+            setTimeout(() => {
+              confetti.remove();
+            }, 6000);
+          }
+
+          // Play sound
+          const audio = new Audio(
+            "https://assets.mixkit.co/active_storage/sfx/2575/2575-preview.mp3"
+          );
+          audio.volume = 0.3;
+          audio.play().catch((e) => console.log("Auto-play prevented:", e));
+
+          // Change title temporarily
+          const originalTitle = document.querySelector("h1").textContent;
+          document.querySelector("h1").textContent = "Wooo! Let's Celebrate!";
+
+          setTimeout(() => {
+            document.querySelector("h1").textContent = originalTitle;
+          }, 2000);
+        });
+
+        // Rotate quotes
+        const quotes = [
+          "Age is merely the number of years the world has been enjoying you!",
+          "Today is the oldest you've ever been, and the youngest you'll ever be again. Enjoy it!",
+          "Count your life by smiles, not tears. Count your age by friends, not years.",
+          "A birthday is just the first day of another 365-day journey around the sun. Enjoy the ride!",
+          "The more candles, the bigger the wish! Make a great one!",
+          "You're not getting older, you're getting better!",
+        ];
+
+        const quoteElement = document.querySelector(".quote");
+        let currentQuote = 0;
+
+        setInterval(() => {
+          currentQuote = (currentQuote + 1) % quotes.length;
+          quoteElement.style.opacity = "0";
+
+          setTimeout(() => {
+            quoteElement.textContent = quotes[currentQuote];
+            quoteElement.style.opacity = "1";
+          }, 500);
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

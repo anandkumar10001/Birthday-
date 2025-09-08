@@ -1,0 +1,396 @@
+ * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Arial", sans-serif;
+        background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+        background-size: 400% 400%;
+        animation: gradientShift 8s ease infinite;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .header {
+        margin-bottom: 30px;
+        animation: slideDown 1s ease-out;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .main-title {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 4rem;
+        color: #fff;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+        color: #fff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        margin-bottom: 20px;
+      }
+
+      .birthday-photo-container {
+        position: relative;
+        display: inline-block;
+        margin: 30px 0;
+        animation: photoFadeIn 2s ease-in;
+      }
+
+      @keyframes photoFadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .birthday-photo {
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        border: 8px solid #fff;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .birthday-photo:hover {
+        transform: scale(1.05) rotate(5deg);
+      }
+
+      .photo-frame {
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: -20px;
+        bottom: -20px;
+        border: 4px dashed #ffeb3b;
+        border-radius: 50%;
+        animation: rotate 10s linear infinite;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .celebration-section {
+        margin: 50px 0;
+        animation: slideUp 1.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      
+      .birthday-message {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin: 30px 0;
+        backdrop-filter: blur(10px);
+      }
+
+      .birthday-message h2 {
+        color: #e74c3c;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .birthday-message p {
+        color: #2c3e50;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      .balloons {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .balloon {
+        position: absolute;
+        width: 50px;
+        height: 70px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .balloon:nth-child(1) {
+        background: #ff6b6b;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .balloon:nth-child(2) {
+        background: #4ecdc4;
+        left: 20%;
+        animation-delay: 1s;
+      }
+
+      .balloon:nth-child(3) {
+        background: #45b7d1;
+        left: 70%;
+        animation-delay: 2s;
+      }
+
+      .balloon:nth-child(4) {
+        background: #f9ca24;
+        left: 80%;
+        animation-delay: 3s;
+      }
+
+      .balloon:nth-child(5) {
+        background: #e17055;
+        left: 90%;
+        animation-delay: 4s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-100px) rotate(180deg);
+        }
+      }
+
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #ff6b6b;
+        top: -10px;
+        animation: confetti-fall 3s linear infinite;
+        pointer-events: none;
+      }
+
+      @keyframes confetti-fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+        }
+      }
+
+      .interactive-section {
+        margin: 40px 0;
+      }
+
+      .birthday-button {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.3rem;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        margin: 10px;
+      }
+
+      .birthday-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .birthday-button:active {
+        transform: translateY(0);
+      }
+
+      .wish-display {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: #2c3e50;
+        backdrop-filter: blur(5px);
+      }
+
+      .cake-container {
+        margin: 40px 0;
+        animation: cakeAppear 2s ease-out;
+      }
+
+      @keyframes cakeAppear {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cake {
+        font-size: 8rem;
+        animation: cakeBounce 3s ease-in-out infinite;
+      }
+
+      @keyframes cakeBounce {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      .age-display {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px;
+        border-radius: 20px;
+        margin: 30px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .age-display h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .countdown {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 25px;
+        border-radius: 15px;
+        margin: 30px 0;
+        backdrop-filter: blur(10px);
+      }
+
+      .countdown h3 {
+        color: #e74c3c;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+      }
+
+      .countdown-timer {
+        font-size: 2rem;
+        color: #2c3e50;
+        font-weight: bold;
+      }
+
+      @media (max-width: 768px) {
+        .main-title {
+          font-size: 2.5rem;
+        }
+
+        .birthday-photo {
+          width: 250px;
+          height: 250px;
+        }
+
+        .birthday-message {
+          padding: 20px;
+        }
+
+        .birthday-message h2 {
+          font-size: 2rem;
+        }
+
+        .cake {
+          font-size: 5rem;
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle, #ffeb3b, transparent);
+        border-radius: 50%;
+        animation: sparkle 2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
